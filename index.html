@@ -96,6 +96,15 @@ footer{border-radius:50% 50% 0 0/56px 56px 0 0;margin-top:24px}
 @media(max-width:640px){#menuBtn,#menuClose{width:56px;height:56px;top:16px;right:16px}#menuOverlay{padding-top:96px}#menuOverlay:before{left:-48px;width:96px}footer{border-radius:50% 50% 0 0/34px 34px 0 0}}
 @media(max-width:820px){.navlinks a:not(:last-child){display:none}.hero img.portrait{object-position:center 8%}.pill{bottom:calc(92px + 2vh);padding:10px 16px 10px 20px;font-size:13px;gap:12px}.globe{width:34px;height:34px;font-size:18px}.role{bottom:calc(176px + 2vh);left:6vw;right:6vw;font-size:clamp(20px,6vw,28px)}.cards,.arsenal,.research{grid-template-columns:1fr}.detail-in{grid-template-columns:1fr}.mile{grid-template-columns:1fr}.row span{display:none}#preview{display:none}}
 @media(max-height:560px){.hero{min-height:640px}}
+/* Desktop/laptop: show the whole portrait (face + torso), no cover-crop.
+   The portrait is 480x853, so cover on a wide screen zoomed in and cut it.
+   Size it by height instead, centred above the marquee name. */
+@media(min-width:821px){
+.hero{background:linear-gradient(180deg,#a3a1a6 0%,#b0aeb3 55%,#9aa0a3 100%)}
+.hero img.portrait{inset:auto;top:0;left:50%;width:auto;max-width:92vw;height:calc(100svh - clamp(76px,13.3vw,200px) - 2vh);object-fit:contain;object-position:center top;transform:translateX(-50%) scale(1.04);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+body.is-loaded .hero img.portrait{transform:translateX(-50%) scale(1)}
+.role{max-width:380px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head><body class="is-loading">
 <div id="preloader" aria-hidden="true"><div class="greet"><i></i><span id="greeting">Hello</span></div></div>
