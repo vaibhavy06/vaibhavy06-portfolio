@@ -125,6 +125,43 @@ footer{border-radius:50% 50% 0 0/56px 56px 0 0;margin-top:24px}
 .navlinks{gap:clamp(16px,2vw,30px)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* Technology theme — desktop/tablet hero only (>=641px).
+   Mobile (<=640px) keeps the portrait hero exactly as before:
+   the tech layer is display:none there and the canvas never initialises. */
+.tech-layer,.tech-label{display:none}
+@media(min-width:641px){
+.hero{background:
+ radial-gradient(ellipse 55% 60% at 78% 22%,rgba(69,92,233,.16),transparent 65%),
+ radial-gradient(ellipse 45% 55% at 14% 78%,rgba(69,92,233,.10),transparent 65%),
+ radial-gradient(ellipse 80% 90% at 50% 36%,#b8b6ba 0%,#a3a1a6 55%,#92969a 100%)}
+.tech-layer{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;overflow:clip;
+ background-image:linear-gradient(rgba(28,29,32,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(28,29,32,.055) 1px,transparent 1px);
+ background-size:72px 72px;
+ -webkit-mask-image:radial-gradient(ellipse 88% 82% at 50% 42%,#000 30%,transparent 96%);
+ mask-image:radial-gradient(ellipse 88% 82% at 50% 42%,#000 30%,transparent 96%)}
+.tech-layer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tech-scan{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(69,92,233,.35),transparent);animation:techScan 9s ease-in-out infinite alternate}
+@keyframes techScan{from{transform:translateY(12vh)}to{transform:translateY(62vh)}}
+.tech-label{display:flex;align-items:center;gap:9px;position:absolute;z-index:2;pointer-events:none;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+ color:rgba(28,29,32,.62);white-space:nowrap;opacity:0;transform:translateY(14px);
+ transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+body.is-loaded .tech-label{opacity:1;transform:none}
+.tech-label:before{content:"";width:22px;height:1px;background:rgba(69,92,233,.65)}
+.tech-label .blink{width:7px;height:7px;border-radius:50%;background:#2f9e5f;box-shadow:0 0 0 0 rgba(47,158,95,.5);animation:techBlink 2.2s ease-out infinite}
+@keyframes techBlink{0%{box-shadow:0 0 0 0 rgba(47,158,95,.45)}70%{box-shadow:0 0 0 9px rgba(47,158,95,0)}100%{box-shadow:0 0 0 0 rgba(47,158,95,0)}}
+.tech-tl{top:104px;left:var(--hero-pad);transition-delay:.55s}
+.tech-tr{top:104px;right:var(--hero-pad);transition-delay:.65s}
+.tech-tr:before{display:none}
+.tech-ml{top:42%;left:var(--hero-pad);writing-mode:vertical-rl;transform:rotate(180deg) translateY(14px);transition-delay:.75s}
+body.is-loaded .tech-ml{transform:rotate(180deg)}
+.tech-ml:before{width:1px;height:22px}
+.tech-coord{top:30%;right:var(--hero-pad);transition-delay:.85s}
+.role small{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+}
+@media(min-width:641px) and (max-width:1024px){.tech-coord{display:none}}
+@media(prefers-reduced-motion:reduce){.tech-scan,.tech-label .blink{animation:none!important}}
 </style></head><body class="is-loading">
 <div id="preloader" aria-hidden="true"><div class="greet"><i></i><span id="greeting">Hello</span></div></div>
 <button id="menuBtn" type="button" aria-label="Open menu" aria-controls="menuOverlay" aria-expanded="false"><span></span><span></span></button>
@@ -150,6 +187,11 @@ footer{border-radius:50% 50% 0 0/56px 56px 0 0;margin-top:24px}
 <nav><a class="logo" href="#top">© Vaibhav Yadav</a><div class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#opensource">Open Source</a><a href="#contact">Contact ●</a></div></nav>
 
 <header class="hero" id="top"><img class="portrait" src="assets/vaibhav.jpg" alt="Vaibhav Yadav">
+<div class="tech-layer" aria-hidden="true"><canvas id="techCanvas"></canvas><div class="tech-scan"></div></div>
+<div class="tech-label tech-tl" aria-hidden="true">SYS.01 — Neural Architecture</div>
+<div class="tech-label tech-tr" aria-hidden="true"><span class="blink"></span>Status: Building</div>
+<div class="tech-label tech-ml" aria-hidden="true">Neuromorphic · Agentic AI · Systems</div>
+<div class="tech-label tech-coord" aria-hidden="true">26.4499° N / 80.3319° E — Kanpur</div>
 <div class="pill"><span>Located in<br>Kanpur, India</span><span class="globe">◎</span></div>
 <div class="role"><small>ENGINEERING INTELLIGENCE. BUILDING WHAT'S NEXT.</small>↙ Hi, I'm Vaibhav.<br><span id="cycle">Building intelligent systems.</span></div>
 <div class="marquee"><div class="track"><span>Vaibhav Yadav —&nbsp;</span><span>Vaibhav Yadav —&nbsp;</span></div></div></header>
@@ -275,6 +317,48 @@ const tick=()=>document.getElementById('clock').textContent=new Date().toLocaleT
   const onScroll = () => document.body.classList.toggle('is-scrolled', scrollY > Math.min(innerHeight * .62, 560));
   addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+})();
+</script>
+
+<script>
+/* Desktop hero neural-network canvas: subtle nodes + connections.
+   Only runs >=641px, so the mobile portrait hero is untouched. */
+(function(){
+  var canvas=document.getElementById('techCanvas');
+  if(!canvas||!window.matchMedia('(min-width:641px)').matches)return;
+  var hero=canvas.parentElement.parentElement,ctx=canvas.getContext('2d');
+  var reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var W=0,H=0,nodes=[],mouse={x:-9999,y:-9999},running=true,raf=null;
+  function resize(){
+    var r=hero.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.5);
+    W=r.width;H=r.height;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=Math.max(34,Math.min(78,Math.round(W*H/26000)));
+    nodes=Array.from({length:count},function(){return{x:Math.random()*W,y:Math.random()*H*.82,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:Math.random()*1.7+1.1}});
+    if(reduced)draw();
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<nodes.length;i++){var a=nodes[i];
+      for(var j=i+1;j<nodes.length;j++){var b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+        if(d<19600){ctx.strokeStyle='rgba(53,72,190,'+(0.16*(1-d/19600)).toFixed(3)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+      var mx=a.x-mouse.x,my=a.y-mouse.y,md=mx*mx+my*my;
+      if(md<32400){ctx.strokeStyle='rgba(53,72,190,'+(0.28*(1-md/32400)).toFixed(3)+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}
+      ctx.fillStyle='rgba(38,52,150,.55)';ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,6.2832);ctx.fill();
+    }
+  }
+  function step(){
+    if(!running){raf=null;return;}
+    nodes.forEach(function(n){n.x+=n.vx;n.y+=n.vy;
+      if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H*.86)n.vy*=-1;
+      n.x=Math.max(0,Math.min(W,n.x));n.y=Math.max(0,Math.min(H*.86,n.y));});
+    draw();raf=requestAnimationFrame(step);
+  }
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+  hero.addEventListener('pointerleave',function(){mouse.x=-9999;mouse.y=-9999;});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){running=en[0].isIntersecting&&!document.hidden;if(running&&!raf&&!reduced)raf=requestAnimationFrame(step);}).observe(hero);}
+  document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running&&!raf&&!reduced)raf=requestAnimationFrame(step);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(resize,160);});
+  resize();if(!reduced)raf=requestAnimationFrame(step);
 })();
 </script>
 </body></html>
