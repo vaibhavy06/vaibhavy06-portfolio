@@ -8,18 +8,18 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}:root{--bg:#e9eae6;--ink:#1c1d20;--blue:#455ce9;--mut:#6f7076;--line:#c9cac4}
 html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}a{color:inherit;text-decoration:none}
-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:26px 4vw;mix-blend-mode:difference;color:#fff}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,3.5vw,56px);mix-blend-mode:difference;color:#fff}
 .logo{font-weight:600}.navlinks{display:flex;gap:30px;font-size:15px}.navlinks a:hover{opacity:.6}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:7px}
 .hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#9aa0a3}
 .hero img.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 10%}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 40%,rgba(0,0,0,.25))}
-.pill{position:absolute;z-index:3;left:0;top:auto;bottom:calc(clamp(76px,13.3vw,200px) + 3vh);max-width:72vw;background:var(--ink);color:#fff;border-radius:0 999px 999px 0;padding:12px 20px 12px 4vw;display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.35}
+.pill{position:absolute;z-index:3;left:0;top:auto;bottom:calc(clamp(64px,10.5vw,150px) + 4vh);max-width:72vw;background:var(--ink);color:#fff;border-radius:0 999px 999px 0;padding:12px 20px 12px 4vw;display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.35}
 .globe{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:22px;animation:spin 7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.role{position:absolute;z-index:3;right:6vw;top:auto;bottom:calc(clamp(76px,13.3vw,200px) + 3vh);color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.35);font-size:clamp(22px,3vw,40px);line-height:1.25;max-width:420px}
+.role{position:absolute;z-index:3;right:6vw;top:auto;bottom:calc(clamp(64px,10.5vw,150px) + 4vh);color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.35);font-size:clamp(22px,3vw,40px);line-height:1.25;max-width:420px}
 .role small{display:block;font-size:12px;letter-spacing:.18em;margin-bottom:14px}
 #cycle{transition:opacity .35s}
 .marquee{position:relative;z-index:3;overflow:hidden;white-space:nowrap;color:#fff;padding-bottom:2vh}
-.track{display:inline-flex;animation:mar 18s linear infinite;font-family:Archivo;font-weight:600;font-size:clamp(80px,14vw,210px);line-height:.95;letter-spacing:-.03em}
+.track{display:inline-flex;animation:mar 18s linear infinite;font-family:Archivo;font-weight:600;font-size:clamp(64px,10.5vw,150px);line-height:.95;letter-spacing:-.03em}
 @keyframes mar{to{transform:translateX(-50%)}}
 section{padding:13vh 7vw}.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:28px}
 h2{font-family:Archivo;font-weight:500;font-size:clamp(38px,5.4vw,76px);line-height:1.05;letter-spacing:-.025em;max-width:980px}
@@ -100,11 +100,15 @@ footer{border-radius:50% 50% 0 0/56px 56px 0 0;margin-top:24px}
    The portrait is 480x853, so cover on a wide screen zoomed in and cut it.
    Size it by height instead, centred above the marquee name. */
 @media(min-width:821px){
-.hero{background:linear-gradient(180deg,#a3a1a6 0%,#b0aeb3 55%,#9aa0a3 100%)}
-.hero img.portrait{inset:auto;top:0;left:50%;width:auto;max-width:92vw;height:calc(100svh - clamp(76px,13.3vw,200px) - 2vh);object-fit:contain;object-position:center top;transform:translateX(-50%) scale(1.04);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.hero{background:radial-gradient(ellipse 70% 90% at 50% 38%,#b8b6ba 0%,#a3a1a6 55%,#92969a 100%)}
+.hero img.portrait{inset:auto;top:0;left:50%;width:auto;max-width:60vw;height:calc(100svh - clamp(64px,10.5vw,150px) - 2vh);object-fit:contain;object-position:center top;transform:translateX(-50%) scale(1.03);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,#000 92%,transparent);mask-composite:intersect}
 body.is-loaded .hero img.portrait{transform:translateX(-50%) scale(1)}
-.role{max-width:380px}
+.role{right:clamp(20px,3.5vw,56px);width:min(330px,27vw);max-width:330px;font-size:clamp(20px,2.3vw,32px);overflow-wrap:break-word}
+.role small{font-size:11px;line-height:1.5}
+.pill{padding-left:clamp(20px,3.5vw,56px)}
+.navlinks{gap:clamp(16px,2vw,30px)}
 }
+@media(min-width:821px) and (max-width:1100px){.role{width:min(280px,30vw);font-size:21px}.navlinks a:nth-child(4){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head><body class="is-loading">
 <div id="preloader" aria-hidden="true"><div class="greet"><i></i><span id="greeting">Hello</span></div></div>
